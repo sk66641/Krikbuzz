@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ─────────────────────────────────────────────────────────
+   Values are space separated RGB channels so Tailwind opacity modifiers
+   (bg-turf/15, border-white/10) work with every theme. */
+:root,
+[data-theme='midnight'] {
+  --obsidian: 9 10 16;
+  --surface: 19 21 32;
+  --elevated: 13 16 28;
+  --turf: 16 232 138;
+  --gold: 245 158 11;
+  --crimson: 244 63 94;
+  --ink: 231 238 248;
+  --muted: 141 160 184;
+  --line: 255 255 255;
+  --page-glow: radial-gradient(900px 500px at 12% -10%, rgba(16, 232, 138, 0.12), transparent 60%),
+    radial-gradient(700px 420px at 92% 0%, rgba(245, 158, 11, 0.07), transparent 55%),
+    radial-gradient(620px 520px at 50% 112%, rgba(244, 63, 94, 0.06), transparent 60%);
+}
+
+[data-theme='cricbuzz-light'] {
+  --obsidian: 248 250 252;
+  --surface: 255 255 255;
+  --elevated: 241 245 249;
+  --turf: 0 146 112;
+  --gold: 202 138 4;
+  --crimson: 220 38 38;
+  --ink: 15 23 42;
+  --muted: 100 116 139;
+  --line: 15 23 42;
+  --page-glow: radial-gradient(900px 480px at 10% -10%, rgba(0, 146, 112, 0.1), transparent 62%),
+    radial-gradient(720px 420px at 92% 0%, rgba(202, 138, 4, 0.08), transparent 58%);
+}
+
+[data-theme='broadcast-gold'] {
+  --obsidian: 6 11 25;
+  --surface: 15 23 42;
+  --elevated: 17 24 43;
+  --turf: 56 189 248;
+  --gold: 251 191 36;
+  --crimson: 251 113 133;
+  --ink: 226 232 240;
+  --muted: 148 163 184;
+  --line: 255 255 255;
+  --page-glow: radial-gradient(920px 520px at 12% -10%, rgba(56, 189, 248, 0.14), transparent 62%),
+    radial-gradient(760px 440px at 90% 0%, rgba(251, 191, 36, 0.1), transparent 58%);
+}
+
+[data-theme='pitch-emerald'] {
+  --obsidian: 6 19 14;
+  --surface: 12 32 24;
+  --elevated: 10 40 30;
+  --turf: 52 211 153;
+  --gold: 250 204 21;
+  --crimson: 248 113 113;
+  --ink: 236 253 245;
+  --muted: 140 175 158;
+  --line: 255 255 255;
+  --page-glow: radial-gradient(900px 500px at 14% -10%, rgba(52, 211, 153, 0.14), transparent 62%),
+    radial-gradient(700px 420px at 90% 0%, rgba(250, 204, 21, 0.06), transparent 58%);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: rgb(var(--obsidian));
+  color: rgb(var(--ink));
+  min-height: 100%;
+}
+
+body {
+  background-image: var(--page-glow);
+  background-attachment: fixed;
+}
+
+/* Fine film grain keeps large flat panels from looking like a plain div. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+
+[data-theme='cricbuzz-light'] body::before {
+  opacity: 0.02;
+}
+
+::selection {
+  background: rgb(var(--turf) / 0.3);
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(var(--turf));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .glass {
+    @apply relative rounded-2xl border shadow-card backdrop-blur-xl;
+    border-color: rgb(var(--line) / 0.09);
+    background-color: rgb(var(--surface) / 0.88);
+    background-image: linear-gradient(158deg, rgb(var(--line) / 0.055), transparent 42%),
+      linear-gradient(180deg, rgb(var(--surface) / 0.95), rgb(var(--elevated) / 0.9));
+    box-shadow: inset 0 1px 0 rgb(var(--line) / 0.09), inset 0 -1px 0 rgb(0 0 0 / 0.25),
+      0 26px 64px -22px rgba(0, 0, 0, 0.7);
+  }
+  /* Gradient hairline that reads as light catching a glass edge. */
+  .glass-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgb(var(--turf) / 0.45), rgb(var(--line) / 0.04) 38%, transparent 62%, rgb(var(--gold) / 0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass-soft {
+    @apply rounded-xl border;
+    border-color: rgb(var(--line) / 0.07);
+    background-color: rgb(var(--line) / 0.04);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn relative overflow-hidden bg-turf text-obsidian hover:brightness-110;
+    background-image: linear-gradient(180deg, rgb(var(--turf) / 1), rgb(var(--turf) / 0.82));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 26px -12px rgb(var(--turf) / 0.75);
+  }
+  .kicker {
+    @apply text-[10px] font-bold uppercase tracking-[0.24em] text-muted;
+  }
+  .btn-ghost {
+    @apply btn border text-ink;
+    border-color: rgb(var(--line) / 0.12);
+    background-color: rgb(var(--line) / 0.05);
+  }
+  .btn-ghost:hover {
+    background-color: rgb(var(--line) / 0.1);
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg;
+    background-color: rgb(var(--line) / 0.07);
+  }
+  .pill-ball {
+    @apply flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-bold tnum;
+  }
+  .field {
+    @apply h-11 w-full rounded-xl border bg-obsidian/60 px-3 text-sm outline-none transition focus:border-turf/60;
+    border-color: rgb(var(--line) / 0.12);
+    color: rgb(var(--ink));
+  }
+}
+
+/* Light theme keeps white overlays readable by inverting the subtle fills. */
+[data-theme='cricbuzz-light'] .glass {
+  background-color: rgb(var(--surface) / 0.94);
+  border-color: rgb(var(--line) / 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 28px rgba(15, 23, 42, 0.1);
+}
+[data-theme='cricbuzz-light'] .glass-soft {
+  background-color: rgb(var(--line) / 0.05);
+  border-color: rgb(var(--line) / 0.09);
+}
+[data-theme='cricbuzz-light'] .bg-white\/\[0\.06\] {
+  background-color: rgb(var(--line) / 0.05);
+}
+[data-theme='cricbuzz-light'] .divide-white\/\[0\.04\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(var(--line) / 0.08);
+}
+[data-theme='cricbuzz-light'] .scrollbar-thin {
+  scrollbar-color: rgba(15, 23, 42, 0.2) transparent;
+}
+[data-theme='cricbuzz-light'] .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--line) / 0.18) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgb(var(--line) / 0.18);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

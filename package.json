@@ -1,0 +1,13 @@
+{
+  "name": "krikbuzz-live",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Krikbuzz Live - real-time AI cricket match centre",
+  "scripts": {
+    "dev": "npm --prefix api run dev",
+    "dev:web": "npm --prefix web run dev",
+    "test": "npm --prefix api test",
+    "build": "npm --prefix api run build && npm --prefix web run build",
+    "seed": "npm --prefix api run seed"
+  }
+}
